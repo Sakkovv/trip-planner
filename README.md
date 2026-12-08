@@ -1,17 +1,15 @@
-# trip_planner
+# Trip & Meal Planner
 
-A new Flutter project.
+Кроссплатформенное Flutter-приложение для планирования поездок и подбора рецептов с офлайн-кэшированием, локальным хранением настроек и защищённой авторизацией.
 
-## Getting Started
+## Архитектура и стек
+- **Слои:** `lib/core/` (сеть, исключения, хранилища, общие виджеты) и `lib/features/` (`auth`, `meals`, `trips`, `settings`).
+- **State Management:** `Provider` (`ChangeNotifier`, `context.watch` / `context.read`).
+- **API и хранилища:** TheMealDB API, MockAPI, `http`, `flutter_secure_storage`, `shared_preferences`, `path_provider`.
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Запуск и тестирование
+```bash
+flutter pub get
+flutter analyze
+flutter test
+flutter run
