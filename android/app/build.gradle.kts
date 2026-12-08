@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "kz.kbtu.trip_planner"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

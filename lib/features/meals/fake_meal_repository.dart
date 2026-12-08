@@ -17,7 +17,8 @@ class FakeMealRepository implements MealRepository {
       instructions:
           'Bring a large pot of water to a boil. Add kosher salt and pasta. Cook until al dente and toss with spicy tomato garlic sauce.',
       media: MealMedia(
-        thumbnailUrl: 'https://www.themealdb.com/images/media/meals/ustsqw1468250014.jpg',
+        thumbnailUrl:
+            'https://www.themealdb.com/images/media/meals/ustsqw1468250014.jpg',
         youtubeUrl: 'https://www.youtube.com/watch?v=1IszT_guI08',
       ),
     ),
@@ -29,7 +30,8 @@ class FakeMealRepository implements MealRepository {
       instructions:
           'Sear the beef until browned, simmer with onions, stock, and mustard for two hours, then bake under golden puff pastry.',
       media: MealMedia(
-        thumbnailUrl: 'https://www.themealdb.com/images/media/meals/sytuqu1511553755.jpg',
+        thumbnailUrl:
+            'https://www.themealdb.com/images/media/meals/sytuqu1511553755.jpg',
         youtubeUrl: 'https://www.youtube.com/watch?v=nMyBC9staMU',
       ),
     ),
@@ -41,7 +43,8 @@ class FakeMealRepository implements MealRepository {
       instructions:
           'Heat oven to 180C. Slice fennel and tomatoes, arrange salmon fillets on top, drizzle olive oil and bake for 20 minutes.',
       media: MealMedia(
-        thumbnailUrl: 'https://www.themealdb.com/images/media/meals/1548772327.jpg',
+        thumbnailUrl:
+            'https://www.themealdb.com/images/media/meals/1548772327.jpg',
       ),
     ),
   ];
@@ -56,11 +59,13 @@ class FakeMealRepository implements MealRepository {
     final filtered = q.isEmpty
         ? _seed
         : _seed
-            .where((m) =>
-                m.name.toLowerCase().contains(q) ||
-                m.area.toLowerCase().contains(q) ||
-                m.category.toLowerCase().contains(q))
-            .toList();
+              .where(
+                (m) =>
+                    m.name.toLowerCase().contains(q) ||
+                    m.area.toLowerCase().contains(q) ||
+                    m.category.toLowerCase().contains(q),
+              )
+              .toList();
     return MealListResult(items: filtered);
   }
 }

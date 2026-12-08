@@ -40,13 +40,17 @@ class Meal {
     }
     final instructions = json['strInstructions'];
     if (instructions != null && instructions is! String) {
-      throw const BadResponseException('Meal.strInstructions: expected String?');
+      throw const BadResponseException(
+        'Meal.strInstructions: expected String?',
+      );
     }
 
     return Meal(
       id: id,
       name: name,
-      category: (category is String && category.isNotEmpty) ? category : 'General',
+      category: (category is String && category.isNotEmpty)
+          ? category
+          : 'General',
       area: (area is String && area.isNotEmpty) ? area : 'International',
       instructions: instructions is String ? instructions : '',
       media: MealMedia.fromJson(json),
@@ -54,13 +58,13 @@ class Meal {
   }
 
   Map<String, dynamic> toJson() => {
-        'idMeal': id,
-        'strMeal': name,
-        'strCategory': category,
-        'strArea': area,
-        'strInstructions': instructions,
-        ...media.toJson(),
-      };
+    'idMeal': id,
+    'strMeal': name,
+    'strCategory': category,
+    'strArea': area,
+    'strInstructions': instructions,
+    ...media.toJson(),
+  };
 
   Meal copyWith({
     String? id,
@@ -69,13 +73,12 @@ class Meal {
     String? area,
     String? instructions,
     MealMedia? media,
-  }) =>
-      Meal(
-        id: id ?? this.id,
-        name: name ?? this.name,
-        category: category ?? this.category,
-        area: area ?? this.area,
-        instructions: instructions ?? this.instructions,
-        media: media ?? this.media,
-      );
+  }) => Meal(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    category: category ?? this.category,
+    area: area ?? this.area,
+    instructions: instructions ?? this.instructions,
+    media: media ?? this.media,
+  );
 }

@@ -63,8 +63,9 @@ class SettingsNotifier extends ChangeNotifier {
 
   Future<void> setDebugHostOverride(String? host) async {
     if (!kDebugMode) return;
-    _debugHostOverride =
-        (host == null || host.trim().isEmpty) ? null : host.trim();
+    _debugHostOverride = (host == null || host.trim().isEmpty)
+        ? null
+        : host.trim();
     notifyListeners();
     if (_debugHostOverride == null) {
       await _prefs.remove(_hostKey);

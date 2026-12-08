@@ -90,16 +90,16 @@ class Trip {
   }
 
   Map<String, dynamic> toJson() => {
-        if (id.isNotEmpty) 'id': id,
-        'countryName': countryName,
-        'countryCode': countryCode,
-        'startDate': startDate.toIso8601String(),
-        'endDate': endDate.toIso8601String(),
-        'budget': budget,
-        'notes': notes,
-        'rating': rating,
-        'status': status,
-      };
+    if (id.isNotEmpty) 'id': id,
+    'countryName': countryName,
+    'countryCode': countryCode,
+    'startDate': startDate.toIso8601String(),
+    'endDate': endDate.toIso8601String(),
+    'budget': budget,
+    'notes': notes,
+    'rating': rating,
+    'status': status,
+  };
 
   Trip copyWith({
     String? id,
@@ -111,16 +111,15 @@ class Trip {
     String? notes,
     int? rating,
     String? status,
-  }) =>
-      Trip(
-        id: id ?? this.id,
-        countryName: countryName ?? this.countryName,
-        countryCode: countryCode ?? this.countryCode,
-        startDate: startDate ?? this.startDate,
-        endDate: endDate ?? this.endDate,
-        budget: budget ?? this.budget,
-        notes: notes ?? this.notes,
-        rating: rating ?? this.rating,
-        status: status ?? this.status,
-      );
+  }) => Trip(
+    id: id ?? this.id,
+    countryName: countryName ?? this.countryName,
+    countryCode: countryCode ?? this.countryCode,
+    startDate: startDate ?? this.startDate,
+    endDate: endDate ?? this.endDate,
+    budget: budget ?? this.budget,
+    notes: notes ?? this.notes,
+    rating: rating ?? this.rating,
+    status: status ?? this.status,
+  );
 }

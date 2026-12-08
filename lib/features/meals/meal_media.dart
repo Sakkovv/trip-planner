@@ -1,10 +1,7 @@
 import '../../core/api/api_exception.dart';
 
 class MealMedia {
-  const MealMedia({
-    required this.thumbnailUrl,
-    this.youtubeUrl,
-  });
+  const MealMedia({required this.thumbnailUrl, this.youtubeUrl});
 
   final String thumbnailUrl;
   final String? youtubeUrl;
@@ -12,11 +9,15 @@ class MealMedia {
   factory MealMedia.fromJson(Map<String, dynamic> json) {
     final thumb = json['strMealThumb'];
     if (thumb is! String) {
-      throw const BadResponseException('Meal.media.strMealThumb: expected String');
+      throw const BadResponseException(
+        'Meal.media.strMealThumb: expected String',
+      );
     }
     final yt = json['strYoutube'];
     if (yt != null && yt is! String) {
-      throw const BadResponseException('Meal.media.strYoutube: expected String?');
+      throw const BadResponseException(
+        'Meal.media.strYoutube: expected String?',
+      );
     }
     return MealMedia(
       thumbnailUrl: thumb,
@@ -25,16 +26,12 @@ class MealMedia {
   }
 
   Map<String, dynamic> toJson() => {
-        'strMealThumb': thumbnailUrl,
-        'strYoutube': youtubeUrl,
-      };
+    'strMealThumb': thumbnailUrl,
+    'strYoutube': youtubeUrl,
+  };
 
-  MealMedia copyWith({
-    String? thumbnailUrl,
-    String? youtubeUrl,
-  }) =>
-      MealMedia(
-        thumbnailUrl: thumbnailUrl ?? this.thumbnailUrl,
-        youtubeUrl: youtubeUrl ?? this.youtubeUrl,
-      );
+  MealMedia copyWith({String? thumbnailUrl, String? youtubeUrl}) => MealMedia(
+    thumbnailUrl: thumbnailUrl ?? this.thumbnailUrl,
+    youtubeUrl: youtubeUrl ?? this.youtubeUrl,
+  );
 }

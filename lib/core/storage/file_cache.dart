@@ -11,8 +11,8 @@ class CachedPayload {
 
 class FileCache {
   FileCache({Future<Directory> Function()? directoryProvider})
-      : _directoryProvider =
-            directoryProvider ?? getApplicationDocumentsDirectory;
+    : _directoryProvider =
+          directoryProvider ?? getApplicationDocumentsDirectory;
 
   final Future<Directory> Function() _directoryProvider;
   static const _fileName = 'meals_cache.json';
@@ -41,10 +41,7 @@ class FileCache {
       final savedAtStr = decoded['savedAt'] as String?;
       final data = decoded['data'] as String?;
       if (savedAtStr == null || data == null) return null;
-      return CachedPayload(
-        rawJson: data,
-        savedAt: DateTime.parse(savedAtStr),
-      );
+      return CachedPayload(rawJson: data, savedAt: DateTime.parse(savedAtStr));
     } catch (_) {
       return null;
     }

@@ -4,30 +4,30 @@ import 'trip_repository.dart';
 
 class FakeTripRepository implements TripRepository {
   FakeTripRepository({this.shouldFail = false})
-      : _items = [
-          Trip(
-            id: '1',
-            countryName: 'Italy (Arrabiata Tour)',
-            countryCode: 'IT',
-            startDate: DateTime(2026, 12, 15),
-            endDate: DateTime(2026, 12, 20),
-            budget: 1450.0,
-            notes: 'Try authentic penne arrabiata in Rome',
-            rating: 5,
-            status: 'planned',
-          ),
-          Trip(
-            id: '2',
-            countryName: 'United Kingdom',
-            countryCode: 'GB',
-            startDate: DateTime(2027, 1, 10),
-            endDate: DateTime(2027, 1, 15),
-            budget: 1800.0,
-            notes: 'London food markets and pubs',
-            rating: 4,
-            status: 'booked',
-          ),
-        ];
+    : _items = [
+        Trip(
+          id: '1',
+          countryName: 'Italy (Arrabiata Tour)',
+          countryCode: 'IT',
+          startDate: DateTime(2026, 12, 15),
+          endDate: DateTime(2026, 12, 20),
+          budget: 1450.0,
+          notes: 'Try authentic penne arrabiata in Rome',
+          rating: 5,
+          status: 'planned',
+        ),
+        Trip(
+          id: '2',
+          countryName: 'United Kingdom',
+          countryCode: 'GB',
+          startDate: DateTime(2027, 1, 10),
+          endDate: DateTime(2027, 1, 15),
+          budget: 1800.0,
+          notes: 'London food markets and pubs',
+          rating: 4,
+          status: 'booked',
+        ),
+      ];
 
   bool shouldFail;
   final List<Trip> _items;
