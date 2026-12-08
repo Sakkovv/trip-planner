@@ -20,13 +20,13 @@ final class NotFoundException extends ApiException {
 
 final class ClientException extends ApiException {
   const ClientException(this.statusCode, [String? message])
-      : super(message ?? 'Ошибка запроса ($statusCode)');
+    : super(message ?? 'Ошибка запроса ($statusCode)');
   final int statusCode;
 }
 
 final class ServerException extends ApiException {
   const ServerException(this.statusCode, [String? message])
-      : super(message ?? 'Ошибка сервера ($statusCode)');
+    : super(message ?? 'Ошибка сервера ($statusCode)');
   final int statusCode;
 }
 

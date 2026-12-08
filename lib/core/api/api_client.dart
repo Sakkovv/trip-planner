@@ -55,12 +55,14 @@ class ApiClient {
       final encoded = body != null ? jsonEncode(body) : null;
       final response = switch (method) {
         'GET' => await _client.get(uri, headers: headers).timeout(timeout),
-        'POST' => await _client
-            .post(uri, headers: headers, body: encoded)
-            .timeout(timeout),
-        'PUT' => await _client
-            .put(uri, headers: headers, body: encoded)
-            .timeout(timeout),
+        'POST' =>
+          await _client
+              .post(uri, headers: headers, body: encoded)
+              .timeout(timeout),
+        'PUT' =>
+          await _client
+              .put(uri, headers: headers, body: encoded)
+              .timeout(timeout),
         'DELETE' =>
           await _client.delete(uri, headers: headers).timeout(timeout),
         _ => throw UnsupportedError('Unsupported method: $method'),
