@@ -10,15 +10,15 @@ class MealDetailScreen extends StatelessWidget {
 
   final Meal meal;
 
-Future<void> _openUrl(BuildContext context, Uri uri) async {
+  Future<void> _openUrl(BuildContext context, Uri uri) async {
     final mode = uri.scheme == 'http' || uri.scheme == 'https'
         ? LaunchMode.inAppBrowserView
         : LaunchMode.externalApplication;
     final launched = await launchUrl(uri, mode: mode);
     if (!launched && context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Не удалось открыть: $uri')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Не удалось открыть: $uri')));
     }
   }
 
