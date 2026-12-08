@@ -53,3 +53,5 @@ releases/
 **/android/key.properties
 **/*.jks
 **/*.keystore
+NOTES.md
+releases/

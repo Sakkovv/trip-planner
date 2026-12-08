@@ -1,15 +1,6 @@
-# Trip & Meal Planner
-
-Кроссплатформенное Flutter-приложение для планирования поездок и подбора рецептов с офлайн-кэшированием, локальным хранением настроек и защищённой авторизацией.
-
-## Архитектура и стек
-- **Слои:** `lib/core/` (сеть, исключения, хранилища, общие виджеты) и `lib/features/` (`auth`, `meals`, `trips`, `settings`).
-- **State Management:** `Provider` (`ChangeNotifier`, `context.watch` / `context.read`).
-- **API и хранилища:** TheMealDB API, MockAPI, `http`, `flutter_secure_storage`, `shared_preferences`, `path_provider`.
-
-## Запуск и тестирование
-```bash
-flutter pub get
-flutter analyze
-flutter test
-flutter run
+Trip & Meal Planner — a Flutter REST clientMulti-screen Flutter application for planning trips and browsing recipes with offline caching, secure token storage, and multi-environment configuration.Run itflutter pub get
+flutter run                                                                 # defaults
+flutter run --dart-define=USE_FAKES=true                                    # no network needed
+flutter run --dart-define-from-file=env/local.json                          # local env
+flutter build apk --release --split-per-abi --obfuscate --split-debug-info=build/symbols --dart-define-from-file=env/prod.json
+Release APK (arm64): see Releases → v1.0.1 — install on any Android phone.Architecture (five lines)lib/features/<name>/ — screen, ChangeNotifier, repository, and models per feature (auth, meals, trips, settings)lib/core/api/ — ApiClient with Uri.https, 10s timeout, Bearer token header injection, and ApiException mappingrepositories behind abstract interfaces (MealRepository, TripRepository); fakes for offline tests and demo modestorage: shared_preferences (theme & dev host), flutter_secure_storage (auth token), FileCache (path_provider)flutter test: 11 offline unit & widget tests — API client, JSON models, notifiers, and MealsScreenTeamAreaOwnerReviewerCore, Meals, Trips, Settings, CI/CDZhumabek AskerbekulyPeer / InstructorPre-Release Checklist (14 boxes)[x] Reverse-domain applicationId (kz.kbtu.trip_planner) and flutter.* versions in android/app/build.gradle.kts[x] Bumped pubspec.yaml version (1.0.1+2)[x] .gitignore excludes *.jks, *.keystore, android/key.properties, env/*.local.json (git log verified clean)[x] Release keystore generated outside git history and backed up externally (NOTES.md)[x] signingConfigs.release wired via android/key.properties and verified with apksigner[x] Single fromEnvironment entry point in lib/core/env.dart (env/local.json, env/prod.json)[x] Offline fake mode works via --dart-define=USE_FAKES=true[x] Developer API host switch gated behind kDebugMode in lib/features/settings/settings_screen.dart[x] AboutScreen displays version, buildNumber, build mode, Env.name, Env.host, and showLicensePage[x] Custom app icon (adaptive Android) and native splash screen (Android 12 included) generated[x] Human-readable app name in AndroidManifest.xml and <uses-permission android:name="android.permission.INTERNET"/> declared[x] Obfuscated --split-per-abi release APK built with --split-debug-info=build/symbols and archived in releases/1.0.1+2/[x] Installed from APK on device and verified (screenshot_about_release.png)[x] Published GitHub Release v1.0.1 with app-arm64-v8a-release.apk (screenshot_release_page.png) and green CI (flutter analyze, flutter test)
