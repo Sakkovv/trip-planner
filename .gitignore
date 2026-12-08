@@ -49,3 +49,7 @@ app.*.map.json
 android/key.properties
 env/*.local.json
 releases/
+
+**/android/key.properties
+**/*.jks
+**/*.keystore
