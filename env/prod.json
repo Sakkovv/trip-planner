@@ -1,0 +1,5 @@
+{
+  "API_HOST": "www.themealdb.com",
+  "TRIPS_HOST": "6b18045d130972d84bdcea8c.mockapi.io",
+  "ENV": "prod"
+}
